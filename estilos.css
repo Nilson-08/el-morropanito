@@ -1,0 +1,1968 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+
+
+/* ENCABEZADO MEJORADO */
+.encabezado {
+    background-color: #172b42;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contenedor-logo h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.contenedor-logo p {
+    font-size: 13px;
+    color: #d5dce5;
+    margin-top: 5px;
+}
+
+.encabezado nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.encabezado nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.encabezado nav a:hover {
+    color: #ff9b35;
+}
+
+/* CARRITO DEL ENCABEZADO */
+
+.carrito {
+    background-color: #18e922;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* PORTADA PRINCIPAL */
+
+.portada {
+    min-height: 420px;
+    padding: 80px 8%;
+    background: linear-gradient(
+        120deg,
+        #102b4e,
+        #244d72
+    );
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.portada h2 {
+    font-size: 42px;
+    max-width: 650px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.portada p {
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.portada a,
+.portada button {
+    display: inline-block;
+    background-color: #e97818;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.portada a:hover,
+.portada button:hover {
+    background-color: #c9600c;
+}
+
+
+
+/* =========================================
+   DISEÑO PROFESIONAL DE CATEGORÍAS
+========================================= */
+
+.categorias {
+    padding: 60px 6%;
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+.categorias h2 {
+    color: #102b4e;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.categorias-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.categoria {
+    min-width: 0;
+    min-height: 145px;
+    padding: 25px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.categoria:hover {
+    transform: translateY(-5px);
+    border-color: #e97818;
+    box-shadow: 0 8px 22px rgba(16, 43, 78, 0.12);
+}
+
+.categoria h3 {
+    color: #102b4e;
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.categoria p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .categorias {
+        padding: 45px 5%;
+    }
+
+    .categorias-contenedor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 450px) {
+    .categorias-contenedor {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .categoria {
+        min-height: 115px;
+    }
+}
+
+
+
+/* TARJETAS DE PRODUCTOS */
+
+.productos-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    padding: 40px 8% 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.producto {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.producto img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background-color: white;
+}
+
+.producto h3 {
+    color: #102b4e;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.producto p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.producto .precio {
+    color: #0a0500;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 18px 0;
+    letter-spacing: 0.5px;
+}
+
+.producto button {
+    width: 100%;
+    padding: 12px;
+    background-color: #102b4e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.producto button:hover {
+    background-color: #e97818;
+}
+
+
+
+/* TALLER */
+
+.taller {
+    background-color: #e8edf3;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.taller h2 {
+    color: #172b42;
+    margin-bottom: 20px;
+}
+
+.taller p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.consulta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.consulta input {
+    width: 300px;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.consulta button {
+    padding: 14px 25px;
+    background-color: #172b42;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #172b42;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    line-height: 2;
+}
+
+
+/* ADAPTACIÓN A TABLETS */
+
+@media (max-width: 900px) {
+
+    .categorias-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .encabezado {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+}
+
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 500px) {
+
+    .categorias-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .productos-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .portada h2 {
+        font-size: 29px;
+    }
+
+    .portada {
+        padding: 45px 6%;
+    }
+
+}
+
+
+/* CARRITO DE COMPRAS MEJORADO */
+
+.carrito-compras {
+    padding: 60px 8%;
+    background-color: #f4f6f9;
+}
+
+.carrito-compras h2 {
+    color: #102b4e;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+#lista-carrito {
+    max-width: 900px;
+    margin: 0 auto 25px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.item-carrito button {
+    background-color: #102b4e;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.item-carrito button:hover {
+    background-color: #244d72;
+}
+
+.item-carrito .eliminar {
+    background-color: #d93636;
+}
+
+.resumen-carrito {
+    max-width: 900px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: right;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.resumen-carrito h3 {
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+#total-carrito {
+    font-weight: bold;
+    color: #e97818;
+    font-size: 22px;
+}
+
+#btn-finalizar-compra {
+    background-color: #e97818;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#btn-finalizar-compra:hover {
+    background-color: #c9600c;
+    transform: translateY(-2px);
+}
+
+/* FORMULARIO DE COMPRA */
+.formulario-compra {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    text-align: left;
+}
+.formulario-compra h3 {
+    color: #102b4e;
+    margin: 20px 0 15px;
+}   
+
+.formulario-compra label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.formulario-compra input[type="text"],
+.formulario-compra input[type="tel"],
+.formulario-compra textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.formulario-compra textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.formulario-compra input[type="radio"] {
+    margin-right: 8px;
+}
+
+.formulario-compra button {
+    background-color: #e97818;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* RESULTADO DEL PEDIDO */
+
+.resultado-pedido {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 2px solid #e97818;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.resultado-pedido h2 {
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.resultado-pedido p {
+    margin: 10px 0;
+}
+/* INSTRUCCIONES DE PAGO */
+
+.instrucciones-pago {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e97818;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.instrucciones-pago h3 {
+    color: #102b4e; 
+    margin-bottom: 12px;
+}
+
+.instrucciones-pago p {
+    margin: 10px 0;
+}
+
+/* IMAGEN QR DE PAGO */
+
+.qr-pago {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 20px auto;
+    background-color: white;
+}
+/* PANEL DE ADMINISTRACIÓN */
+
+.administracion {
+    padding: 50px 8%;
+    background-color: #ffffff;
+}
+
+.administracion h2 {
+    color: #102b4e;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.administracion > p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.estadisticas-pedidos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.estadistica {
+    background: linear-gradient(135deg, #102b4e, #244d72);
+    color: white;
+    padding: 28px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s;
+}
+
+.estadistica:hover {
+    transform: translateY(-4px);
+}
+
+
+#lista-pedidos {
+    margin-top: 20px;
+}
+
+.pedido-administracion {
+    background-color: #f4f6f9;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 18px 22px;
+    border-radius: 10px;
+    border-left: 5px solid #e97818;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.pedido-administracion:hover {
+    transform: translateY(-3px);
+}
+
+.pedido-administracion button {
+    padding: 10px 15px;
+    margin: 10px 5px 0 0;
+    border: none;
+    border-radius: 5px;
+    background-color: #102b4e;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .estadisticas-pedidos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REGISTRO DE REPARACIONES */
+
+.registro-reparaciones {
+    padding: 50px 8%;
+    background-color: #f4f6f9;
+}
+
+.registro-reparaciones h2 {
+    text-align: center;
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.registro-reparaciones > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#formulario-reparacion {
+    width: 100%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#formulario-reparacion label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+#formulario-reparacion input,
+#formulario-reparacion textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#formulario-reparacion textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#formulario-reparacion button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e97818;
+    color: white;
+    cursor: pointer;
+}
+
+/* PANEL DE ADMINISTRACIÓN DEL TALLER */
+
+.panel-taller {
+    padding: 50px 8%;
+    background-color: white;
+}
+
+.panel-taller h2 {
+    text-align: center;
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.panel-taller > p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.resumen-taller {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.resumen-taller > div {
+    background: linear-gradient(135deg, #102b4e, #244d72);
+    color: white;
+    padding: 28px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s;
+}
+
+.resumen-taller > div:hover {
+    transform: translateY(-4px);
+}
+
+.resumen-taller h3 {
+    color: #ff9b35;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.panel-taller h3 {
+    color: #102b4e;
+}
+
+.reparacion-administracion {
+    background-color: #f4f6f9;
+    padding: 22px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border-left: 5px solid #e97818;
+}
+
+.reparacion-administracion label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.reparacion-administracion input,
+.reparacion-administracion textarea,
+.reparacion-administracion select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.reparacion-administracion textarea {
+    min-height: 75px;
+}
+
+.reparacion-administracion button {
+    background-color: #102b4e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .resumen-taller {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CONSULTA DE REPARACIONES */
+
+.resultado-consulta-reparacion {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.informacion-reparacion {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 5px solid #e97818;
+    text-align: left;
+}
+
+.informacion-reparacion h3 {
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.informacion-reparacion p {
+    margin: 12px 0;
+}
+
+.estado-reparacion {
+    display: inline-block;
+    background-color: #fff0dc;
+    color: #a6530b;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* MEJORAR CONSULTA DE REPARACIONES */
+
+.taller {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#codigo-reparacion {
+    width: 100%;
+    max-width: 350px;
+    height: 45px;
+    padding: 12px 15px;
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.taller button {
+    width: 150px;
+    height: 48px;
+    padding: 10px 20px;
+    margin: 10px auto;
+    border: none;
+    border-radius: 7px;
+    background-color: #102b4e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.taller button:hover {
+    background-color: #1c426e;
+}
+
+#resultado-consulta-reparacion {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    align-self: center;
+}
+
+.informacion-reparacion {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 12px;
+    padding: 22px;
+    border-left: 5px solid #e97818;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.informacion-reparacion h3 {
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.informacion-reparacion p {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+/* HISTORIAL DE REPARACIONES */
+
+.historial-reparacion {
+    margin-top: 25px;
+    padding-left: 10px;
+    border-left: 3px solid #e97818;
+}
+
+.historial-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 0 0 25px 15px;
+}
+
+.punto-historial {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    background: #e97818;
+    border-radius: 50%;
+    margin-left: -25px;
+    margin-top: 4px;
+}
+
+.historial-item strong {
+    color: #102b4e;
+}
+
+.historial-item p {
+    color: #777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .encabezado nav {
+        gap: 12px;
+    }
+
+    .encabezado nav a {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    .portada {
+        min-height: 350px;
+        padding: 55px 7%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .portada h2 {
+        font-size: 30px;
+    }
+
+    .portada p {
+        font-size: 16px;
+    }
+}
+/* ADAPTACIÓN DE ESTADÍSTICAS DEL TALLER */
+
+@media (max-width: 768px) {
+    .resumen-taller {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .resumen-taller {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TARJETAS DE REPARACIONES */
+
+.reparacion-administracion {
+    background-color: white;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #e97818;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.reparacion-administracion:hover {
+    transform: translateY(-3px);
+}
+
+.reparacion-administracion h3 {
+    color: #102b4e;
+    margin-bottom: 12px;
+}
+
+.reparacion-administracion p {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.reparacion-administracion input,
+.reparacion-administracion select,
+.reparacion-administracion textarea {
+    width: 100%;
+    padding: 9px;
+    margin: 5px 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.reparacion-administracion button {
+    background-color: #102b4e;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.reparacion-administracion button:hover {
+    background-color: #e97818;
+}
+
+/* ==========================================
+   MEJORAS DEL ENCABEZADO Y ACCESO
+========================================== */
+
+.acciones-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.boton-login {
+    background-color: #e97818;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.boton-login:hover {
+    background-color: #c9600c;
+    transform: translateY(-2px);
+}
+
+#cerrar-sesion {
+    background-color: #d93636;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#cerrar-sesion:hover {
+    background-color: #b82020;
+}
+
+/* ==========================================
+   MENSAJE DE REPARACIÓN REGISTRADA
+========================================== */
+
+#resultado-reparacion {
+    display: none;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 28px;
+    background-color: white;
+    border: 2px solid #e97818;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.09);
+}
+
+#resultado-reparacion h3 {
+    color: #16834a;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+#resultado-reparacion p {
+    color: #444;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+#resultado-reparacion p:nth-of-type(1) {
+    background-color: #f4f6f9;
+    padding: 13px;
+    border-radius: 8px;
+    color: #102b4e;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ACCESO DE CLIENTES Y ADMINISTRADORES
+========================================== */
+
+.acceso-administrador {
+    padding: 35px 25px;
+    margin: 35px auto;
+    max-width: 650px;
+    background-color: white;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.acceso-administrador h2 {
+    color: #102b4e;
+    margin-bottom: 15px;
+}
+
+.acceso-administrador p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+#estado-usuario {
+    color: #16834a;
+    font-weight: bold;
+}
+
+#mensaje-login {
+    color: #c9600c;
+}
+
+#cerrar-sesion {
+    margin-top: 12px;
+}
+
+/* ==========================================
+   PANEL DE GESTIÓN DE LA TIENDA
+========================================== */
+
+.gestion-tienda {
+    padding: 50px 8%;
+    background-color: #f4f6f9;
+}
+
+.gestion-tienda h2,
+.gestion-tienda h3 {
+    color: #102b4e;
+    margin-bottom: 20px;
+}
+
+.gestion-tienda h2 {
+    text-align: center;
+    font-size: 30px;
+}
+
+.gestion-tienda h3 {
+    margin-top: 25px;
+}
+
+#formulario-categoria,
+#formulario-producto,
+#form-editar-producto {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.gestion-tienda label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+.gestion-tienda input:not([type="checkbox"]),
+.gestion-tienda textarea,
+.gestion-tienda select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.gestion-tienda textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.gestion-tienda input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.gestion-tienda button {
+    padding: 12px 18px;
+    margin: 8px 5px 8px 0;
+    background-color: #102b4e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gestion-tienda button:hover {
+    background-color: #e97818;
+}
+
+/* ==========================================
+   PANEL DE PEDIDOS
+========================================== */
+
+.administracion {
+    padding: 55px 8%;
+    background-color: #ffffff;
+}
+
+.administracion h2 {
+    font-size: 30px;
+}
+
+.administracion h3 {
+    color: #102b4e;
+    margin: 25px 0 15px;
+}
+
+.pedido-administracion button:hover {
+    background-color: #e97818;
+}
+
+/* ==========================================
+   RESPONSIVE DEL ENCABEZADO
+========================================== */
+
+@media (max-width: 768px) {
+    .acciones-encabezado {
+        flex-wrap: wrap;
+    }
+
+    .boton-login {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    #resultado-reparacion {
+        width: 90%;
+    }
+}
+
+/* CORREGIR POSICIÓN DEL CARRITO Y LOGIN */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.acciones-encabezado {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.acciones-encabezado .carrito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acciones-encabezado .boton-login {
+    display: inline-block;
+    white-space: nowrap;
+    background-color: #e97818;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+    }
+
+    .acciones-encabezado {
+        flex-direction: row !important;
+    }
+}
+
+/* =====================================================
+   PANEL UNIFICADO DEL ADMINISTRADOR
+===================================================== */
+
+.panel-administrador {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.panel-administrador h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.panel-administrador > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu-administrador {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.menu-administrador button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #263b59;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-administrador button:hover {
+    background: #e67e22;
+}
+
+#contenido-administrador {
+    padding: 20px 0;
+}
+
+.seccion-admin {
+    width: 100%;
+}
+
+/* =====================================
+   RESULTADO DE CONSULTA DE REPARACIÓN
+===================================== */
+
+.resultado-consulta-reparacion {
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    color: #263445;
+}
+
+.resultado-consulta-reparacion h3 {
+    color: #172b42;
+    font-size: 23px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e8edf3;
+    padding-bottom: 12px;
+}
+
+.resultado-consulta-reparacion p {
+    margin: 12px 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.resultado-consulta-reparacion p strong {
+    color: #172b42;
+}
+
+.resultado-consulta-reparacion .estado-reparacion {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #e3f5e9;
+    color: #18743a;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.resultado-consulta-reparacion h4 {
+    color: #172b42;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.resultado-consulta-reparacion ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    border-left: 3px solid #d7e1ed;
+}
+
+.resultado-consulta-reparacion li {
+    position: relative;
+    padding: 10px 15px 10px 20px;
+    margin-left: 10px;
+    margin-bottom: 8px;
+    background: #f4f7fa;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.resultado-consulta-reparacion li::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 17px;
+    width: 10px;
+    height: 10px;
+    background: #2875b9;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+@media (max-width: 600px) {
+    .resultado-consulta-reparacion {
+        padding: 17px;
+    }
+
+    .resultado-consulta-reparacion h3 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   TARJETA PROFESIONAL DE SEGUIMIENTO
+========================================= */
+
+#resultado-consulta-reparacion {
+    width: 100%;
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 0;
+}
+
+.tarjeta-seguimiento {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(16, 43, 78, 0.10);
+    text-align: left;
+}
+
+/* ENCABEZADO */
+
+.seguimiento-encabezado {
+    background: #172b42;
+    color: white;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.seguimiento-encabezado span {
+    color: #cbd5e1;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.seguimiento-encabezado h3 {
+    color: white;
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.icono-seguimiento {
+    font-size: 30px;
+}
+
+/* CONTENIDO */
+
+.seguimiento-contenido {
+    padding: 28px;
+}
+
+.seguimiento-etiqueta {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.seguimiento-codigo {
+    color: #172b42;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+/* INFORMACIÓN */
+
+.seguimiento-informacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.seguimiento-informacion div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.seguimiento-informacion span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.seguimiento-informacion strong {
+    color: #263445;
+    font-size: 15px;
+}
+
+/* ESTADO ACTUAL */
+
+.seguimiento-estado {
+    background: #f0f7f2;
+    border: 1px solid #d5e9d9;
+    border-radius: 9px;
+    padding: 16px 18px;
+}
+
+.seguimiento-estado span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.seguimiento-estado strong {
+    color: #18743a;
+    font-size: 16px;
+}
+
+/* HISTORIAL */
+
+.seguimiento-titulo-historial {
+    color: #172b42;
+    font-size: 18px;
+    margin: 28px 0 20px;
+}
+
+.seguimiento-historial {
+    border-left: 2px solid #dce5ef;
+    margin-left: 7px;
+    padding-left: 22px;
+}
+
+.seguimiento-evento {
+    position: relative;
+    padding-bottom: 23px;
+}
+
+.seguimiento-evento:last-child {
+    padding-bottom: 0;
+}
+
+.seguimiento-punto {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #e97818;
+    left: -29px;
+    top: 3px;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #e97818;
+}
+
+.seguimiento-detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.seguimiento-detalle strong {
+    color: #263445;
+    font-size: 14px;
+}
+
+.seguimiento-detalle span {
+    color: #8491a2;
+    font-size: 12px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+    .seguimiento-encabezado {
+        padding: 20px;
+    }
+
+    .seguimiento-encabezado h3 {
+        font-size: 19px;
+    }
+
+    .seguimiento-contenido {
+        padding: 20px;
+    }
+
+    .seguimiento-codigo {
+        font-size: 21px;
+    }
+
+    .seguimiento-informacion {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* =========================================
+   CATEGORÍAS DE LA TIENDA
+========================================= */
+
+#lista-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto 40px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Botones individuales */
+
+.boton-categoria {
+    min-height: 65px;
+    padding: 16px 20px;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Efecto al pasar el cursor */
+
+.boton-categoria:hover {
+    background: #a92323;
+    color: #ffffff;
+    border-color: #a92323;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Efecto al presionar */
+
+.boton-categoria:active {
+    transform: scale(0.97);
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+
+    #lista-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 8px;
+    }
+
+    .boton-categoria {
+        min-height: 58px;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   TÍTULO DEL CATÁLOGO DE PRODUCTOS
+========================================= */
+
+#titulo-catalogo {
+    width: fit-content;
+    max-width: 90%;
+    margin: 35px auto 30px;
+    padding: 12px 30px;
+    color: #0c0160e7;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: capitalize;
+    border-bottom: 4px solid #172b42;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+    #titulo-catalogo {
+        font-size: 22px;
+        padding: 10px 18px;
+        margin: 25px auto;
+    }
+}
+/* DETALLE DE REPARACIÓN */
+
+.nombre-tienda {
+    display: block;
+    color: #2563eb;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.detalle-reparacion {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+.detalle-reparacion h4 {
+    color: #333;
+    margin: 15px 0 7px;
+}
+
+.detalle-reparacion p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.resumen-reparacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eef4ff;
+    border-radius: 10px;
+}
+
+.resumen-reparacion span {
+    font-weight: 700;
+    color: #333;
+}
+
+.resumen-reparacion strong {
+    color: #2563eb;
+    font-size: 24px;
+}
+
+@media (max-width: 600px) {
+    .resumen-reparacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* TABLA DE REPUESTOS Y SERVICIOS */
+
+.tabla-detalles-reparacion {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.tabla-detalles-reparacion table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 520px;
+}
+
+.tabla-detalles-reparacion th,
+.tabla-detalles-reparacion td {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla-detalles-reparacion th {
+    background: #eef4ff;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.tabla-detalles-reparacion td {
+    color: #444;
+}
+
+.tabla-detalles-reparacion tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.tabla-detalles-reparacion td:last-child {
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .tabla-detalles-reparacion {
+        overflow-x: auto;
+    }
+}
+
+/* BOTÓN IMPRIMIR COMPROBANTE */
+
+.boton-imprimir-reparacion {
+    display: block;
+    margin: 20px auto;
+    padding: 13px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.boton-imprimir-reparacion:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   IMPRESIÓN DEL COMPROBANTE DE REPARACIÓN
+========================================= */
+
+
+/* =========================================
+   IMPRESIÓN DEL COMPROBANTE DE REPARACIÓN
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #resultado-consulta-reparacion,
+    #resultado-consulta-reparacion * {
+        visibility: visible !important;
+    }
+
+    #resultado-consulta-reparacion {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .tarjeta-seguimiento {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 15px !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    .boton-imprimir-reparacion {
+        display: none !important;
+    }
+
+    .seguimiento-encabezado {
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 12px;
+    }
+
+    .tabla-detalles-reparacion {
+        overflow: visible !important;
+    }
+
+    .tabla-detalles-reparacion table {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .detalle-reparacion,
+    .resumen-reparacion,
+    .seguimiento-historial {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
+

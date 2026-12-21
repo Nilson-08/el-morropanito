@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Conectar los estilos CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+<header class="encabezado">
+
+    <div class="contenedor-logo">
+        <h1>EL MORROPANITO</h1>
+        <p>Tienda y Taller de Reparaciones</p>
+    </div>
+
+    <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#carrito">Mi carrito</a>
+        <a href="#registro-reparaciones">Reparaciones</a>
+        <a href="#administracion">Pedidos</a>
+        <a href="#panel-taller">Panel del taller</a>
+    </nav>
+
+    <div class="acciones-encabezado">
+
+        <div class="carrito">
+            🛒 <span id="contador-carrito">0</span>
+        </div>
+
+        <button type="button" id="iniciar-google" class="boton-login">
+            Iniciar sesión
+        </button>
+
+    </div>
+
+</header>
+
+    <!-- PRESENTACIÓN PRINCIPAL -->
+    <section class="portada" id="inicio">
+
+        <div class="portada-contenido">
+
+            <h2>Bienvenido a Importaciones El Morropanito</h2>
+
+            <p>
+                Venta de máquinas, materiales eléctricos,
+                repuestos y servicio técnico especializado.
+            </p>
+
+            <a href="#productos" class="boton">
+                Ver nuestros productos
+            </a>
+
+        </div>
+
+    </section>
+
+<!-- CATEGORÍAS -->
+<section class="categorias" id="productos">
+
+    <h2>Nuestras categorías</h2>
+
+    <div id="lista-categorias" class="categorias-contenedor">
+        <!-- Las categorías se cargarán desde Supabase -->
+    </div>
+
+</section>
+
+<!-- CATÁLOGO DE PRODUCTOS -->
+<section class="catalogo">
+
+    <h2 id="titulo-catalogo">Productos destacados</h2>
+
+    <div id="lista-productos" class="productos-contenedor">
+        <!-- Los productos se cargarán desde Supabase -->
+    </div>
+
+</section>
+
+
+<!-- CARRITO DE COMPRAS -->
+
+<section class="carrito-compras" id="carrito">
+
+    <h2>Mi carrito de compras</h2>
+
+    <div id="lista-carrito">
+
+        <p class="carrito-vacio">
+            Todavía no has agregado productos.
+        </p>
+
+    </div>
+
+    <div class="resumen-carrito">
+
+        <h3>Resumen de compra</h3>
+
+        <p>
+            Total:
+            <span id="total-carrito">S/ 0.00</span>
+        </p>
+
+        <div id="resumen-envio-carrito">
+
+    <p>
+        Costo de envío:
+        <span id="costo-envio-carrito">Por seleccionar</span>
+    </p>
+
+    <p>
+        Total del pedido:
+        <strong id="total-final-carrito">Por calcular</strong>
+    </p>
+
+    <p id="mensaje-envio-carrito"></p>
+
+</div>
+
+        <button id="btn-finalizar-compra" type="button">
+            Continuar con la compra
+        </button>
+
+    </div>
+
+    <div id="formulario-compra" class="formulario-compra" style="display: none;">
+
+    <h3>Datos para realizar tu pedido</h3>
+
+    <label for="nombre-cliente">Nombre completo:</label>
+    <input type="text" id="nombre-cliente" placeholder="Ingresa tu nombre">
+
+    <label for="telefono-cliente">Número de celular:</label>
+    <input type="tel" id="telefono-cliente" placeholder="Ingresa tu celular">
+
+   
+
+<h3>¿Cómo deseas recibir tu pedido?</h3>
+
+<label>
+    <input
+        type="radio"
+        name="tipo-entrega"
+        value="Recojo en tienda"
+        required
+    >
+    Recoger en tienda (gratis)
+</label>
+
+<label>
+    <input
+        type="radio"
+        name="tipo-entrega"
+        value="Entrega a domicilio"
+        required
+    >
+    Entrega a domicilio
+</label>
+
+<div id="datos-domicilio" style="display: none;">
+
+    <h3>Datos de entrega</h3>
+
+    <label for="direccion-cliente">
+        Dirección de entrega:
+    </label>
+
+    <textarea
+        id="direccion-cliente"
+        placeholder="Ingresa tu dirección, distrito y referencia"
+    ></textarea>
+
+    <h3>¿Dónde se realizará la entrega?</h3>
+
+    <label>
+        <input
+            type="radio"
+            name="zona-entrega"
+            value="Cerca de Aucayacu"
+        >
+        Cerca o dentro de Aucayacu (S/ 2.00)
+    </label>
+
+    <label>
+        <input
+            type="radio"
+            name="zona-entrega"
+            value="Lejos de Aucayacu"
+        >
+        Lejos de Aucayacu (costo por coordinar)
+    </label>
+
+    <p>
+        Si tu dirección está lejos, nos comunicaremos contigo
+        para informarte el costo del envío.
+    </p>
+
+</div>
+
+
+
+    <h3>Selecciona tu método de pago</h3>
+
+   <label>
+    <input type="radio" name="metodo-pago" value="Yape">
+    Yape
+</label>
+
+<label>
+    <input type="radio" name="metodo-pago" value="Plin">
+    Plin
+</label>
+
+
+<!-- RESUMEN FINAL DEL PEDIDO -->
+<div id="resumen-final-compra" class="resumen-final-compra">
+
+    <h3>Resumen de tu pedido</h3>
+
+    <div id="detalle-productos-compra">
+        <p>Tus productos aparecerán aquí.</p>
+    </div>
+
+    <hr>
+
+    <p>
+        Subtotal:
+        <strong id="subtotal-compra">S/ 0.00</strong>
+    </p>
+
+    <p>
+        Costo de envío:
+        <strong id="envio-compra">Por seleccionar</strong>
+    </p>
+
+    <p id="mensaje-envio-compra"></p>
+
+    <hr>
+
+    <h3>
+        Total:
+        <strong id="total-compra">Por calcular</strong>
+    </h3>
+
+</div>
+
+<div id="instrucciones-pago" class="instrucciones-pago" style="display: none;">
+
+    <h3 id="titulo-pago"></h3>
+
+    <p id="mensaje-pago"></p>
+
+    <p>
+        <strong>Número de pago:</strong>
+        <span id="numero-pago">944913817</span>
+    </p>
+
+    <h4>Escanea nuestro código QR</h4>
+
+    <img
+        src="imagenes/qr-pago.png"
+        alt="Código QR de pago"
+        class="qr-pago"
+    >
+
+    <p>Verifica el nombre del destinatario antes de realizar el pago.</p>
+
+</div>
+
+    <button type="button" onclick="confirmarPedido()">
+        Confirmar pedido
+    </button>
+
+</div>
+
+<div id="resultado-pedido"></div>
+
+</section>
+
+
+
+<!-- ACCESO DE CLIENTES Y ADMINISTRADORES -->
+
+<section id="acceso-administrador" class="acceso-administrador">
+
+    <h2>Iniciar sesión</h2>
+
+    <p>Accede a Importaciones El Morropanito con tu cuenta de Google.</p>
+    
+    <p id="mensaje-login"></p>
+
+    <p id="estado-usuario"></p>
+
+    <button
+        type="button"
+        id="cerrar-sesion"
+        style="display: none;"
+    >
+        Cerrar sesión
+    </button>
+
+</section>
+
+
+
+<!-- PANEL UNIFICADO DEL ADMINISTRADOR -->
+
+<section id="panel-administrador"
+    class="panel-administrador"
+    style="display: none;">
+
+    <h2>Panel de administración</h2>
+
+    <p>Importaciones El Morropanito</p>
+
+    <div class="menu-administrador">
+
+        <button type="button"
+            onclick="mostrarSeccionAdmin('inicio-admin')">
+            Inicio
+        </button>
+
+        <button type="button"
+            onclick="mostrarSeccionAdmin('gestion-tienda')">
+            Categorías y productos
+        </button>
+
+        <button type="button"
+            onclick="mostrarSeccionAdmin('administracion')">
+            Pedidos
+        </button>
+
+        <button type="button"
+            onclick="mostrarSeccionAdmin('panel-taller')">
+            Taller
+        </button>
+
+        <button type="button"
+    onclick="mostrarSeccionAdmin('configuracion-envios')">
+    Configuración de envíos
+</button>
+
+    </div>
+
+    <div id="contenido-administrador">
+
+        <div id="inicio-admin" class="seccion-admin">
+            <h3>Bienvenido al panel administrativo</h3>
+            <p>Selecciona una opción del menú.</p>
+        </div>
+
+
+<!-- GESTIÓN DE PRODUCTOS Y CATEGORÍAS -->
+
+<section id="gestion-tienda" class="gestion-tienda" style="display: none;">
+
+    <h2>Gestión de la tienda</h2>
+
+    <h3>Administrar categorías</h3>
+
+    <form id="formulario-categoria">
+
+        <label for="nombre-categoria">Nombre de la categoría:</label>
+        <input
+            type="text"
+            id="nombre-categoria"
+            placeholder="Ejemplo: Herramientas"
+            required
+        >
+
+        <button type="submit">Crear categoría</button>
+
+    </form>
+
+    <div id="lista-categorias-admin"></div>
+
+    <hr>
+
+    <h3>Agregar producto</h3>
+
+    <form id="formulario-producto">
+
+        <label for="nombre-producto">Nombre del producto:</label>
+        <input type="text" id="nombre-producto" required>
+
+        <label for="descripcion-producto">Descripción:</label>
+        <textarea id="descripcion-producto"></textarea>
+
+        <label for="precio-producto">Precio (S/):</label>
+        <input type="number" id="precio-producto" min="0" step="0.01" required>
+
+        <label for="stock-producto">Cantidad disponible:</label>
+        <input type="number" id="stock-producto" min="0" step="1" required>
+
+        <label for="categoria-producto">Categoría:</label>
+        <select id="categoria-producto" required>
+            <option value="">Selecciona una categoría</option>
+        </select>
+        <label>
+        <input type="checkbox" id="destacado-producto">
+         Mostrar en productos destacados
+</label>
+
+        <label for="imagen-producto">Imagen:</label>
+        <input type="file" id="imagen-producto" accept="image/jpeg,image/png,image/webp">
+
+        <button type="submit">Guardar producto</button>
+
+    </form>
+
+    <div id="lista-productos-admin"></div>
+
+<!-- FORMULARIO PARA EDITAR PRODUCTOS -->
+
+<div id="formulario-edicion-producto" style="display: none;">
+
+    <hr>
+
+    <h3>Editar producto</h3>
+
+    <form id="form-editar-producto">
+
+        <input type="hidden" id="editar-id-producto">
+
+        <label for="editar-nombre-producto">Nombre:</label>
+        <input type="text" id="editar-nombre-producto" required>
+
+        <label for="editar-descripcion-producto">Descripción:</label>
+        <textarea id="editar-descripcion-producto"></textarea>
+
+        <label for="editar-precio-producto">Precio (S/):</label>
+        <input type="number" id="editar-precio-producto" min="0" step="0.01" required>
+
+        <label for="editar-stock-producto">Cantidad disponible:</label>
+        <input type="number" id="editar-stock-producto" min="0" step="1" required>
+
+        <label for="editar-categoria-producto">Categoría:</label>
+        <select id="editar-categoria-producto" required></select>
+
+        <label>
+            <input type="checkbox" id="editar-destacado-producto">
+            Mostrar en productos destacados
+        </label>
+
+        <label for="editar-imagen-producto">Cambiar imagen:</label>
+        <input
+            type="file"
+            id="editar-imagen-producto"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <div id="vista-imagen-producto"></div>
+
+        <button type="submit">Guardar cambios</button>
+
+        <button type="button" id="cancelar-edicion-producto">
+            Cancelar
+        </button>
+
+    </form>
+
+    <p id="mensaje-edicion-producto"></p>
+
+</div>
+
+
+       <p id="mensaje-gestion-tienda"></p>
+
+</section>
+
+    
+<!-- PANEL DE ADMINISTRACIÓN -->
+
+<section class="administracion" id="administracion" style="display: none;">
+
+    <h2>Panel de administración</h2>
+
+    <p>Gestión de pedidos de Tienda El Morropanito</p>
+
+    <div class="estadisticas-pedidos">
+
+        <div class="estadistica">
+            <h3 id="total-pedidos">0</h3>
+            <p>Pedidos registrados</p>
+        </div>
+
+        <div class="estadistica">
+            <h3 id="pedidos-pendientes">0</h3>
+            <p>Pendientes de pago</p>
+        </div>
+
+        <div class="estadistica">
+            <h3 id="pedidos-confirmados">0</h3>
+            <p>Pagos verificados</p>
+        </div>
+
+    </div>
+
+    <h3>Lista de pedidos</h3>
+
+    <div id="lista-pedidos">
+
+        <p>No hay pedidos registrados.</p>
+
+    </div>
+
+</section>
+
+<!-- PANEL DE ADMINISTRACIÓN DEL TALLER -->
+
+<section class="panel-taller" id="panel-taller" style="display: none;">
+
+    <h2>Administración del taller</h2>
+
+    <p>Consulta y actualiza las reparaciones registradas.</p>
+
+    <div class="resumen-taller">
+        <div class="estadistica">
+            <h3 id="total-reparaciones">0</h3>
+            <p>Máquinas recibidas</p>
+        </div>
+
+        <div class="estadistica">
+            <h3 id="reparaciones-proceso">0</h3>
+            <p>En reparación</p>
+        </div>
+
+        <div class="estadistica">
+            <h3 id="reparaciones-listas">0</h3>
+            <p>Reparaciones listas</p>
+        </div>
+    </div>
+
+    <h3>Reparaciones registradas</h3>
+
+    <div id="lista-reparaciones">
+        <p>No hay reparaciones registradas.</p>
+    </div>
+
+</section>
+
+
+<!-- CONFIGURACIÓN DE ENVÍOS -->
+
+<section
+    id="configuracion-envios"
+    class="configuracion-envios seccion-admin"
+    style="display: none;"
+>
+
+    <h2>Configuración de envíos</h2>
+
+    <p>Administra el costo de entrega a domicilio.</p>
+
+    <label for="tarifa-kilometro">
+        Tarifa por kilómetro (S/):
+    </label>
+
+    <input
+        type="number"
+        id="tarifa-kilometro"
+        min="0"
+        step="0.01"
+        value="0.50"
+    >
+
+    <button type="button" id="guardar-tarifa-envio">
+        Guardar tarifa
+    </button>
+
+    <p id="mensaje-tarifa-envio"></p>
+
+</section>
+
+</div>
+
+</section>
+
+
+<!-- REGISTRO DE REPARACIONES -->
+
+<section class="registro-reparaciones" id="registro-reparaciones">
+
+    <h2>Recepción de máquinas para reparación</h2>
+
+    <p>Registra los datos de la máquina que ingresa al taller.</p>
+
+    <form id="formulario-reparacion">
+
+        <label for="cliente-reparacion">Nombre del cliente:</label>
+        <input
+            type="text"
+            id="cliente-reparacion"
+            placeholder="Nombre del cliente"
+            required
+        >
+
+        <label for="telefono-reparacion">Celular:</label>
+        <input
+            type="tel"
+            id="telefono-reparacion"
+            placeholder="Número de celular"
+            required
+        >
+
+        <label for="maquina-reparacion">Tipo de máquina:</label>
+        <input
+            type="text"
+            id="maquina-reparacion"
+            placeholder="Ejemplo: Motobomba"
+            required
+        >
+
+        <label for="problema-reparacion">Problema reportado:</label>
+        <textarea
+            id="problema-reparacion"
+            placeholder="Describe el problema de la máquina"
+            required
+        ></textarea>
+
+        <label for="fecha-reparacion">Fecha de recepción:</label>
+        <input
+            type="date"
+            id="fecha-reparacion"
+            required
+        >
+
+        <button type="submit">
+            Registrar reparación
+        </button>
+
+    </form>
+
+    <div id="resultado-reparacion"></div>
+
+</section>
+
+
+    <!-- TALLER -->
+    <section class="taller" id="taller">
+
+        <h2>Servicio técnico y reparaciones</h2>
+
+        <p>
+            ¿Dejaste tu máquina en nuestro taller?
+            Consulta el estado de tu reparación utilizando
+            tu código de seguimiento.
+        </p>
+
+        <div class="consulta">
+
+            <input
+                type="text"
+                id="codigo-reparacion"
+                placeholder="Ingresa tu código de reparación"
+            >
+
+<button type="button" onclick="consultarReparacion()">
+    Consultar
+</button>
+
+<div id="resultado-consulta-reparacion" class="resultado-consulta-reparacion"></div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+    <footer id="contacto">
+
+        <h2>Importaciones El Morropanito</h2>
+
+        <p>Venta de máquinas y servicio técnico.</p>
+
+        <p>Contáctanos para más información.</p>
+
+        <p>© 2026 Importaciones El Morropanito</p>
+
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    const SUPABASE_URL = "https://tptqnpnikzosgpqsstpd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_9dmpL09U_xum90DCc88wcg_wM1xct3C";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+</script>
+    <!-- Conectar JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
