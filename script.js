@@ -2324,7 +2324,7 @@ async function mostrarAccesoAdministrador() {
             const { error } = await supabaseClient.auth.signInWithOAuth({
                 provider: "google",
                 options: {
-                    redirectTo: window.location.origin + "/index.html"
+                    redirectTo: "https://nilson-08.github.io/el-morropanito/index.html"
                 }
             });
 
